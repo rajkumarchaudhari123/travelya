@@ -1,24 +1,19 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  FaWhatsapp, 
-  FaPhone, 
-  FaEnvelope, 
-  FaMapMarkerAlt, 
-  FaClock, 
-  FaGlobeAmericas,
-  FaPlane,
-  FaHotel,
-  FaCar,
+import {
+  FaWhatsapp,
+  FaPhone,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaClock,
   FaUser,
   FaCalendarAlt,
   FaComments,
   FaHeadset,
   FaCheckCircle,
-  FaStar
 } from 'react-icons/fa';
-import { MdLocationOn, MdEmail, MdSupportAgent, MdTravelExplore } from 'react-icons/md';
+import { MdEmail, MdSupportAgent, MdTravelExplore } from 'react-icons/md';
 import { GiWorld, GiCommercialAirplane, GiIndianPalace } from 'react-icons/gi';
 
 export default function ContactPage() {
@@ -107,10 +102,10 @@ export default function ContactPage() {
       icon: <FaMapMarkerAlt className="text-4xl" />,
       title: 'Visit Us',
       info: 'Travelya Headquarters',
-      description: 'New Delhi, India',
+      description: 'Noida Sector-82, Pocket-12, India',
       color: 'from-purple-500 to-violet-600',
       action: 'Get Directions',
-      link: 'https://maps.google.com'
+      link: 'https://maps.google.com/?q=Noida+Sector+82+Pocket+12+India',
     }
   ];
 
@@ -127,34 +122,34 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-20">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-emerald-600 via-lime-500 to-yellow-400 py-20">
+      <section className="relative overflow-hidden bg-gradient-to-r from-emerald-600 via-lime-500 to-yellow-400 py-14 sm:py-20">
         <div className="absolute inset-0 bg-black/10"></div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-6xl mx-auto text-center">
-            <h1 className="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white mb-4 sm:mb-6 leading-tight">
               Contact <span className="text-yellow-200">Travelya</span>
             </h1>
-            <p className="text-xl md:text-2xl text-white/90 mb-8 font-light">
-              Your Gateway to Unforgettable Indian & International Travel Experiences
+            <p className="text-lg sm:text-xl md:text-2xl text-white/95 mb-6 sm:mb-8 font-light">
+              Your Gateway to Unforgettable Indian &amp; International Travel Experiences
             </p>
             
             {/* Emergency Contact Card */}
-            <div className="inline-flex items-center space-x-4 bg-white/20 backdrop-blur-sm rounded-2xl px-8 py-4 mb-8">
-              <GiCommercialAirplane className="text-3xl text-white animate-pulse" />
+            <div className="inline-flex items-center space-x-3 sm:space-x-4 bg-white/20 backdrop-blur-sm rounded-2xl px-5 py-3 sm:px-8 sm:py-4 mb-6 sm:mb-8">
+              <GiCommercialAirplane className="text-2xl sm:text-3xl text-white animate-pulse shrink-0" />
               <div className="text-left">
-                <p className="text-white/80 text-sm">24/7 Emergency Support</p>
-                <a href={callUrl} className="text-2xl font-bold text-white hover:text-yellow-200 transition-colors">
+                <p className="text-white/85 text-xs sm:text-sm">24/7 Emergency Support</p>
+                <a href={callUrl} className="text-lg sm:text-2xl font-bold text-white hover:text-yellow-200 transition-colors">
                   +91 836 827 3091
                 </a>
               </div>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-4">
+            <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
               <a 
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center space-x-3 bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-4 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-lg"
+                className="inline-flex items-center justify-center space-x-3 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3.5 sm:px-8 sm:py-4 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-lg"
               >
                 <FaWhatsapp className="text-2xl" />
                 <span>WhatsApp Now</span>
@@ -162,9 +157,9 @@ export default function ContactPage() {
               
               <a 
                 href={callUrl}
-                className="inline-flex items-center space-x-3 bg-white hover:bg-gray-100 text-emerald-600 font-bold px-8 py-4 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-lg"
+                className="inline-flex items-center justify-center space-x-3 bg-white hover:bg-gray-100 text-emerald-600 font-bold px-6 py-3.5 sm:px-8 sm:py-4 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-lg"
               >
-                <FaPhone className="text-2xl" />
+                <FaPhone className="text-xl sm:text-2xl" />
                 <span>Call Directly</span>
               </a>
             </div>
@@ -297,7 +292,7 @@ export default function ContactPage() {
                           value={formData.name}
                           onChange={handleChange}
                           required
-                          className="w-full p-4 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all duration-300"
+                          className="w-full p-4 bg-white text-gray-900 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all duration-300"
                           placeholder="Enter your name"
                         />
                       </div>
@@ -313,7 +308,7 @@ export default function ContactPage() {
                           value={formData.phone}
                           onChange={handleChange}
                           required
-                          className="w-full p-4 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all duration-300"
+                          className="w-full p-4 bg-white text-gray-900 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all duration-300"
                           placeholder="+91 123 456 7890"
                         />
                       </div>
@@ -330,7 +325,7 @@ export default function ContactPage() {
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        className="w-full p-4 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all duration-300"
+                        className="w-full p-4 bg-white text-gray-900 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all duration-300"
                         placeholder="you@example.com"
                       />
                     </div>
@@ -344,7 +339,7 @@ export default function ContactPage() {
                         name="package"
                         value={formData.package}
                         onChange={handleChange}
-                        className="w-full p-4 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all duration-300"
+                        className="w-full p-4 bg-white text-gray-900 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all duration-300"
                       >
                         <option value="india">India Packages</option>
                         <option value="international">International Packages</option>
@@ -366,14 +361,14 @@ export default function ContactPage() {
                         onChange={handleChange}
                         required
                         rows={4}
-                        className="w-full p-4 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all duration-300 resize-none"
+                        className="w-full p-4 bg-white text-gray-900 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all duration-300 resize-none"
                         placeholder="Tell us about your travel plans, dates, number of travelers, and any special requirements..."
                       ></textarea>
                     </div>
                     
                     <button
                       type="submit"
-                      className="w-full bg-gradient-to-r from-emerald-600 to-lime-500 text-white font-bold py-4 px-8 rounded-xl hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-lg"
+                      className="w-full bg-gradient-to-r from-emerald-600 to-lime-500 text-white font-bold py-4 px-8 rounded-xl hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-lg cursor-pointer"
                     >
                       <span className="flex items-center justify-center space-x-3">
                         <MdTravelExplore className="text-xl" />
@@ -382,7 +377,7 @@ export default function ContactPage() {
                     </button>
                     
                     <p className="text-center text-gray-600 text-sm">
-                      By submitting, you agree to our Privacy Policy. We'll contact you within 2 hours.
+                      By submitting, you agree to our Privacy Policy. We&apos;ll contact you within 2 hours.
                     </p>
                   </form>
                 )}
@@ -400,28 +395,28 @@ export default function ContactPage() {
               
               <div className="space-y-6">
                 {/* Featured Package */}
-                <div className="relative overflow-hidden bg-gradient-to-r from-amber-500 to-orange-500 rounded-3xl p-8 text-white">
-                  <div className="absolute top-4 right-4 bg-white text-amber-600 px-4 py-1 rounded-full font-bold">
+                <div className="relative overflow-hidden bg-gradient-to-r from-amber-500 to-orange-500 rounded-3xl p-6 sm:p-8 text-white">
+                  <div className="inline-block sm:absolute sm:top-4 sm:right-4 mb-3 sm:mb-0 bg-white text-amber-600 px-4 py-1 rounded-full text-xs sm:text-sm font-bold">
                     🔥 POPULAR
                   </div>
                   
                   <div className="mb-6">
-                    <h3 className="text-2xl font-bold mb-2">Golden Triangle Special</h3>
-                    <p className="opacity-90">Delhi • Agra • Jaipur • 6 Days • All Inclusive</p>
+                    <h3 className="text-xl sm:text-2xl font-bold mb-2">Golden Triangle Special</h3>
+                    <p className="opacity-95 text-sm sm:text-base">Delhi • Agra • Jaipur • 6 Days • All Inclusive</p>
                   </div>
                   
-                  <div className="grid grid-cols-3 gap-4 mb-6">
-                    <div className="text-center">
-                      <div className="text-3xl font-bold">$699</div>
-                      <div className="text-sm opacity-80">Starting Price</div>
+                  <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-6">
+                    <div className="text-center bg-white/10 rounded-xl p-2 sm:p-3">
+                      <div className="text-xl sm:text-3xl font-bold">$699</div>
+                      <div className="text-[11px] sm:text-sm opacity-90">Starting Price</div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-3xl font-bold">6D/5N</div>
-                      <div className="text-sm opacity-80">Duration</div>
+                    <div className="text-center bg-white/10 rounded-xl p-2 sm:p-3">
+                      <div className="text-xl sm:text-3xl font-bold">6D/5N</div>
+                      <div className="text-[11px] sm:text-sm opacity-90">Duration</div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-3xl font-bold">⭐ 4.9</div>
-                      <div className="text-sm opacity-80">Rating</div>
+                    <div className="text-center bg-white/10 rounded-xl p-2 sm:p-3">
+                      <div className="text-xl sm:text-3xl font-bold">⭐ 4.9</div>
+                      <div className="text-[11px] sm:text-sm opacity-90">Rating</div>
                     </div>
                   </div>
                   
@@ -465,7 +460,7 @@ export default function ContactPage() {
                       </div>
                       
                       <a 
-                        href={`${whatsappUrl}&text=${encodeURIComponent(`I'm interested in ${pkg.name} package. Please send details.`)}`}
+                        href={`https://wa.me/918368273091?text=${encodeURIComponent(`Hello Travelya! I'm interested in the ${pkg.name} package. Please send details.`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center space-x-2 w-full py-2 bg-gray-100 text-gray-700 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors group-hover:bg-emerald-100 group-hover:text-emerald-700"
@@ -522,31 +517,31 @@ export default function ContactPage() {
             <div>
               <h3 className="text-2xl font-bold text-gray-800 mb-8">Business Hours</h3>
               <div className="space-y-6">
-                <div className="flex items-center justify-between p-4 bg-white rounded-2xl shadow-lg">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-5 bg-white rounded-2xl shadow-lg">
                   <div className="flex items-center space-x-3">
-                    <FaClock className="text-emerald-600 text-xl" />
+                    <FaClock className="text-emerald-600 text-xl shrink-0" />
                     <div>
                       <div className="font-bold text-gray-800">Monday - Friday</div>
-                      <div className="text-gray-600">Customer Support</div>
+                      <div className="text-gray-600 text-sm">Customer Support</div>
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="sm:text-right pl-8 sm:pl-0">
                     <div className="font-bold text-gray-800">9:00 AM - 9:00 PM</div>
-                    <div className="text-emerald-600 font-bold">24/7 Emergency</div>
+                    <div className="text-emerald-600 font-bold text-sm">24/7 Emergency</div>
                   </div>
                 </div>
                 
-                <div className="flex items-center justify-between p-4 bg-white rounded-2xl shadow-lg">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-5 bg-white rounded-2xl shadow-lg">
                   <div className="flex items-center space-x-3">
-                    <FaClock className="text-emerald-600 text-xl" />
+                    <FaClock className="text-emerald-600 text-xl shrink-0" />
                     <div>
                       <div className="font-bold text-gray-800">Saturday - Sunday</div>
-                      <div className="text-gray-600">Weekend Support</div>
+                      <div className="text-gray-600 text-sm">Weekend Support</div>
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="sm:text-right pl-8 sm:pl-0">
                     <div className="font-bold text-gray-800">10:00 AM - 6:00 PM</div>
-                    <div className="text-emerald-600 font-bold">WhatsApp 24/7</div>
+                    <div className="text-emerald-600 font-bold text-sm">WhatsApp 24/7</div>
                   </div>
                 </div>
                 
@@ -570,46 +565,46 @@ export default function ContactPage() {
             </div>
             
             {/* Quick Contact Card */}
-            <div className="bg-gradient-to-br from-emerald-600 via-lime-500 to-yellow-400 rounded-3xl p-8 text-white">
+            <div className="bg-gradient-to-br from-emerald-600 via-lime-500 to-yellow-400 rounded-3xl p-6 sm:p-8 text-white">
               <div className="text-center mb-8">
-                <GiCommercialAirplane className="text-6xl mx-auto mb-6 animate-pulse" />
-                <h3 className="text-3xl font-bold mb-4">Ready to Explore India?</h3>
-                <p className="opacity-90">Get expert guidance for your Indian adventure</p>
+                <GiCommercialAirplane className="text-5xl sm:text-6xl mx-auto mb-4 sm:mb-6 animate-pulse" />
+                <h3 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">Ready to Explore India?</h3>
+                <p className="opacity-95 text-sm sm:text-base">Get expert guidance for your Indian adventure</p>
               </div>
               
-              <div className="space-y-6">
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm">
-                    <FaWhatsapp className="text-2xl" />
+              <div className="space-y-5 sm:space-y-6">
+                <div className="flex items-center space-x-3 sm:space-x-4">
+                  <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm shrink-0">
+                    <FaWhatsapp className="text-xl sm:text-2xl" />
                   </div>
-                  <div>
-                    <div className="font-bold">WhatsApp Direct</div>
-                    <a href={whatsappUrl} className="text-2xl font-bold hover:text-yellow-200 transition-colors">
+                  <div className="min-w-0">
+                    <div className="font-bold text-sm sm:text-base">WhatsApp Direct</div>
+                    <a href={whatsappUrl} className="text-lg sm:text-2xl font-bold hover:text-yellow-200 transition-colors break-all">
                       +91 836 827 3091
                     </a>
                   </div>
                 </div>
                 
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm">
-                    <FaPhone className="text-2xl" />
+                <div className="flex items-center space-x-3 sm:space-x-4">
+                  <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm shrink-0">
+                    <FaPhone className="text-xl sm:text-2xl" />
                   </div>
-                  <div>
-                    <div className="font-bold">Direct Call</div>
-                    <a href={callUrl} className="text-2xl font-bold hover:text-yellow-200 transition-colors">
+                  <div className="min-w-0">
+                    <div className="font-bold text-sm sm:text-base">Direct Call</div>
+                    <a href={callUrl} className="text-lg sm:text-2xl font-bold hover:text-yellow-200 transition-colors break-all">
                       +91 836 827 3091
                     </a>
                   </div>
                 </div>
                 
-                <div className="flex items-center space-x-4">
-                  <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm">
-                    <FaEnvelope className="text-2xl" />
+                <div className="flex items-center space-x-3 sm:space-x-4">
+                  <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm shrink-0">
+                    <FaEnvelope className="text-xl sm:text-2xl" />
                   </div>
-                  <div>
-                    <div className="font-bold">Email</div>
-                    <a href="mailto:india@travelya.com" className="text-xl font-bold hover:text-yellow-200 transition-colors">
-                      india@travelya.com
+                  <div className="min-w-0">
+                    <div className="font-bold text-sm sm:text-base">Email</div>
+                    <a href="mailto:info@travelya.com" className="text-lg sm:text-xl font-bold hover:text-yellow-200 transition-colors break-all">
+                      info@travelya.com
                     </a>
                   </div>
                 </div>

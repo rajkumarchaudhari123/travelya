@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import FloatingWhatsApp from "./components/FloatingWhatsApp";
 
 
 const geistSans = Geist({
@@ -16,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: ' Travelya - Your Travel Partner',
+  title: 'Travelya - Your Travel Partner',
   description: 'Premier travel agency offering flight bookings, hotel reservations, and tour packages worldwide.',
 };
 
@@ -29,11 +30,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-          <Navbar />
-          <main className="min-h-screen">
-            {children}
-           <Footer />
-          </main>
+        <Navbar />
+        <main className="min-h-screen overflow-x-hidden">
+          {children}
+        </main>
+        <Footer />
+        <FloatingWhatsApp />
       </body>
     </html>
   );

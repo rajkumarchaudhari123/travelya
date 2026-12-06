@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  FaUserTie, 
-  FaLightbulb, 
-  FaHandsHelping, 
-  FaAward, 
-  FaHeart, 
-  FaShieldAlt, 
+import Link from 'next/link';
+import {
+  FaUserTie,
+  FaLightbulb,
+  FaHandsHelping,
+  FaAward,
+  FaHeart,
+  FaShieldAlt,
   FaMapMarkedAlt,
   FaStar,
   FaQuoteLeft,
@@ -15,13 +16,11 @@ import {
   FaUsers,
   FaCalendarCheck,
   FaRocket,
-  FaPlane,
   FaCompass,
-  FaUmbrellaBeach,
-  FaMountain
+  FaMountain,
 } from 'react-icons/fa';
-import { MdTravelExplore, MdOutlineFamilyRestroom, MdCelebration, MdLocationOn, MdGroups } from 'react-icons/md';
-import { GiWorld, GiMedal, GiJourney, GiStonePath, GiPartyFlags, GiCommercialAirplane } from 'react-icons/gi';
+import { MdTravelExplore, MdOutlineFamilyRestroom, MdCelebration, MdGroups } from 'react-icons/md';
+import { GiWorld, GiMedal, GiJourney, GiStonePath, GiCommercialAirplane } from 'react-icons/gi';
 import { TbBeach, TbBuildingCastle } from 'react-icons/tb';
 
 export default function AboutUsPage() {
@@ -67,14 +66,14 @@ export default function AboutUsPage() {
       experience: '2+ Years',
       key: 'rohan' as const
     },
-    { 
-      name: 'Adesh', 
-      role: 'Customer Relations', 
-      image: '/adesh.jpg', 
+    {
+      name: 'Adesh',
+      role: 'Customer Relations',
+      image: '',
       desc: 'Dedicated to creating unforgettable experiences for every traveler',
       expertise: ['Customer Service', 'Relationship Management', 'Personalization'],
       experience: '1+ Years',
-      key: 'anjali' as const
+      key: 'anjali' as const,
     },
   ];
 
@@ -171,12 +170,10 @@ export default function AboutUsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 via-emerald-50/20 to-yellow-50/20">
-      {/* Hero Section with FIXED background - removed random values */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-600 via-lime-500 to-yellow-400 pt-32 pb-28">
-        {/* Simple background pattern without random values */}
+    <div className="min-h-screen overflow-x-hidden bg-gradient-to-b from-gray-50 via-emerald-50/20 to-yellow-50/20">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-600 via-lime-500 to-yellow-400 pt-28 pb-16 sm:pt-32 sm:pb-24">
         <div className="absolute inset-0">
-          {/* Fixed positioned circles - no random values */}
           <div className="absolute top-10 left-10 w-16 h-16 rounded-full bg-white/10 animate-pulse"></div>
           <div className="absolute top-20 right-20 w-20 h-20 rounded-full bg-white/10 animate-pulse"></div>
           <div className="absolute bottom-20 left-1/4 w-24 h-24 rounded-full bg-white/10 animate-pulse"></div>
@@ -187,31 +184,31 @@ export default function AboutUsPage() {
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-6xl mx-auto text-center">
-            <div className="inline-flex items-center justify-center p-2 px-6 mb-8 bg-white/20 backdrop-blur-sm rounded-full">
-              <GiJourney className="text-2xl text-white mr-3" />
+            <div className="inline-flex items-center justify-center p-2 px-5 mb-6 bg-white/20 backdrop-blur-sm rounded-full text-sm sm:text-base">
+              <GiJourney className="text-xl sm:text-2xl text-white mr-2 sm:mr-3" />
               <span className="text-white font-medium">Since March 1, 2025</span>
             </div>
             
-            <h1 className="text-6xl md:text-8xl font-black text-white mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white mb-4 sm:mb-6 leading-tight">
               Our <span className="text-yellow-200 drop-shadow-2xl">Journey</span>
             </h1>
             
-            <p className="text-2xl md:text-3xl text-white/95 mb-12 font-light max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-xl md:text-2xl lg:text-3xl text-white/95 mb-8 sm:mb-12 font-light max-w-3xl mx-auto leading-relaxed px-2">
               Redefining travel with innovation, passion, and unforgettable experiences
             </p>
             
             {/* Stats Counter */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto mb-12">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 max-w-3xl mx-auto mb-4 sm:mb-8">
               {[
                 { label: 'Happy Travelers', value: '5,000+', icon: '😊' },
                 { label: 'Destinations', value: '100+', icon: '🌍' },
                 { label: 'Expert Guides', value: '50+', icon: '👨‍✈️' },
                 { label: 'Trip Rating', value: '4.9/5', icon: '⭐' },
               ].map((stat, index) => (
-                <div key={index} className="bg-white/15 backdrop-blur-md rounded-2xl p-6 border border-white/30">
-                  <div className="text-3xl mb-2">{stat.icon}</div>
-                  <div className="text-3xl font-bold text-white">{stat.value}</div>
-                  <div className="text-white/80 text-sm">{stat.label}</div>
+                <div key={index} className="bg-white/15 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-white/30">
+                  <div className="text-2xl sm:text-3xl mb-1 sm:mb-2">{stat.icon}</div>
+                  <div className="text-xl sm:text-3xl font-bold text-white">{stat.value}</div>
+                  <div className="text-white/90 text-xs sm:text-sm">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -226,30 +223,27 @@ export default function AboutUsPage() {
       </section>
 
       {/* Founder Story Section */}
-      <section className="py-24 px-4 -mt-8">
+      <section className="py-12 sm:py-16 md:py-24 px-4">
         <div className="container mx-auto max-w-7xl">
-          <div className="grid lg:grid-cols-2 gap-16 items-center mb-24">
-            {/* Founder Image & Info - FIXED Image Display */}
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-16 sm:mb-24">
+            {/* Founder Image & Info */}
             <div className="relative group">
-              {/* Glow Effect */}
-              <div className="absolute -inset-6 bg-gradient-to-r from-emerald-400 via-lime-400 to-yellow-400 rounded-3xl blur-2xl opacity-50 group-hover:opacity-70 transition-all duration-700"></div>
+              <div className="absolute -inset-4 sm:-inset-6 bg-gradient-to-r from-emerald-400 via-lime-400 to-yellow-400 rounded-3xl blur-2xl opacity-50 group-hover:opacity-70 transition-all duration-700 pointer-events-none"></div>
               
-              {/* Main Card */}
-              <div className="relative bg-white rounded-3xl overflow-hidden shadow-2xl transform transition-all duration-500 group-hover:scale-[1.02]">
-                {/* Image Section */}
-                <div className="relative h-96 overflow-hidden">
+              <div className="relative bg-white rounded-3xl overflow-hidden shadow-2xl transform transition-all duration-500 group-hover:scale-[1.01]">
+                <div className="relative h-72 sm:h-96 overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-yellow-500/20"></div>
                   
                   {imageError.neeraj ? (
                     <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-emerald-100 via-lime-100 to-yellow-100">
-                      <div className="text-center p-8">
-                        <div className="w-48 h-48 mx-auto mb-6 rounded-full bg-gradient-to-r from-emerald-400 via-lime-400 to-yellow-400 p-2">
+                      <div className="text-center p-6 sm:p-8">
+                        <div className="w-36 h-36 sm:w-48 sm:h-48 mx-auto mb-4 sm:mb-6 rounded-full bg-gradient-to-r from-emerald-400 via-lime-400 to-yellow-400 p-2">
                           <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
-                            <FaUserTie className="text-6xl text-emerald-600" />
+                            <FaUserTie className="text-5xl sm:text-6xl text-emerald-600" />
                           </div>
                         </div>
                         <p className="text-gray-600 font-medium">Neeraj Yadav</p>
-                        <p className="text-sm text-gray-500">Founder & CEO</p>
+                        <p className="text-sm text-gray-500">Founder &amp; CEO</p>
                       </div>
                     </div>
                   ) : (
@@ -262,44 +256,43 @@ export default function AboutUsPage() {
                     />
                   )}
                   
-                  {/* Badge on Image */}
-                  <div className="absolute top-6 left-6 bg-gradient-to-r from-emerald-600 to-lime-500 text-white px-6 py-2 rounded-full font-bold shadow-lg flex items-center space-x-2">
-                    <GiMedal className="text-xl" />
-                    <span>Founder & CEO</span>
+                  <div className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-gradient-to-r from-emerald-600 to-lime-500 text-white px-4 py-1.5 sm:px-6 sm:py-2 rounded-full text-sm sm:text-base font-bold shadow-lg flex items-center space-x-2">
+                    <GiMedal className="text-lg sm:text-xl" />
+                    <span>Founder &amp; CEO</span>
                   </div>
                 </div>
                 
                 {/* Founder Details */}
-                <div className="p-10">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+                <div className="p-6 sm:p-8 md:p-10">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
                     <div>
-                      <h3 className="text-3xl font-bold text-gray-900 mb-2">Neeraj Yadav</h3>
-                      <div className="flex items-center space-x-4">
-                        <span className="px-4 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-semibold">
+                      <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Neeraj Yadav</h3>
+                      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                        <span className="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs sm:text-sm font-semibold">
                           B.Tech Graduate
                         </span>
-                        <span className="px-4 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-semibold">
+                        <span className="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs sm:text-sm font-semibold">
                           Travel Innovator
                         </span>
                       </div>
                     </div>
                     <div className="flex items-center space-x-3">
-                      <div className="text-right">
+                      <div className="sm:text-right">
                         <div className="text-2xl font-bold text-gray-800">3+</div>
-                        <div className="text-sm text-gray-600">Years Experience</div>
+                        <div className="text-xs sm:text-sm text-gray-600">Years Experience</div>
                       </div>
                     </div>
                   </div>
                   
-                  <p className="text-gray-700 text-lg leading-relaxed mb-6">
+                  <p className="text-gray-700 text-base sm:text-lg leading-relaxed mb-6">
                     A visionary entrepreneur with a B.Tech background, Neeraj founded Travelya with the 
                     mission to bridge the gap between technology and memorable travel experiences.
                   </p>
                   
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div className="bg-emerald-50 p-4 rounded-xl">
                       <div className="font-semibold text-emerald-800 mb-1">Expertise</div>
-                      <div className="text-sm text-gray-600">Tech Innovation & Strategy</div>
+                      <div className="text-sm text-gray-600">Tech Innovation &amp; Strategy</div>
                     </div>
                     <div className="bg-lime-50 p-4 rounded-xl">
                       <div className="font-semibold text-lime-800 mb-1">Focus</div>
@@ -308,65 +301,58 @@ export default function AboutUsPage() {
                   </div>
                 </div>
               </div>
-              
-              {/* Floating Elements */}
-              <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-gradient-to-r from-yellow-400 to-amber-500 rounded-2xl rotate-12 opacity-80 blur-sm"></div>
-              <div className="absolute -top-4 -left-4 w-20 h-20 bg-gradient-to-r from-emerald-400 to-lime-400 rounded-full opacity-70 blur-sm"></div>
             </div>
 
             {/* Founder's Message */}
             <div className="relative">
-              {/* Background Pattern */}
-              <div className="absolute -top-12 -right-12 w-64 h-64 bg-gradient-to-br from-emerald-200 to-yellow-200 rounded-full opacity-20 blur-3xl"></div>
-              
               <div className="relative">
-                <div className="flex items-center space-x-4 mb-8">
-                  <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-lime-500 shadow-xl">
-                    <FaLightbulb className="text-3xl text-white" />
+                <div className="flex items-center space-x-4 mb-6 sm:mb-8">
+                  <div className="p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-lime-500 shadow-xl shrink-0">
+                    <FaLightbulb className="text-2xl sm:text-3xl text-white" />
                   </div>
                   <div>
-                    <h2 className="text-4xl md:text-5xl font-bold text-gray-900">Vision & Mission</h2>
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900">Vision &amp; Mission</h2>
                     <div className="w-24 h-1 bg-gradient-to-r from-emerald-500 to-lime-500 rounded-full mt-2"></div>
                   </div>
                 </div>
                 
                 {/* Quote Section */}
-                <div className="relative mb-10">
-                  <FaQuoteLeft className="text-6xl text-emerald-200 absolute -top-6 -left-4" />
-                  <div className="pl-12">
-                    <p className="text-2xl text-gray-800 leading-relaxed font-medium italic mb-6">
-                      "Our vision is simple: to make every journey not just a trip, but a story worth telling. 
-                      We combine technology with heartfelt service to create experiences that stay with you forever."
+                <div className="relative mb-8 sm:mb-10">
+                  <FaQuoteLeft className="text-4xl sm:text-6xl text-emerald-200 absolute -top-3 sm:-top-6 -left-1 sm:-left-4" />
+                  <div className="pl-8 sm:pl-12">
+                    <p className="text-lg sm:text-xl md:text-2xl text-gray-800 leading-relaxed font-medium italic mb-6">
+                      &ldquo;Our vision is simple: to make every journey not just a trip, but a story worth telling. 
+                      We combine technology with heartfelt service to create experiences that stay with you forever.&rdquo;
                     </p>
                     <div className="flex items-center space-x-4">
-                      <div className="w-12 h-12 bg-gradient-to-r from-emerald-500 to-lime-500 rounded-full flex items-center justify-center">
+                      <div className="w-11 h-11 sm:w-12 sm:h-12 bg-gradient-to-r from-emerald-500 to-lime-500 rounded-full flex items-center justify-center shrink-0">
                         <span className="text-white font-bold">NY</span>
                       </div>
                       <div>
                         <div className="font-bold text-gray-900">Neeraj Yadav</div>
-                        <div className="text-emerald-600">Founder, Travelya</div>
+                        <div className="text-emerald-600 text-sm sm:text-base">Founder, Travelya</div>
                       </div>
                     </div>
                   </div>
                 </div>
                 
                 {/* Mission Card */}
-                <div className="bg-gradient-to-r from-emerald-50 to-lime-50 rounded-3xl p-8 border-l-8 border-emerald-500 shadow-lg">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4 flex items-center">
-                    <GiStonePath className="mr-3 text-emerald-600" />
+                <div className="bg-gradient-to-r from-emerald-50 to-lime-50 rounded-2xl sm:rounded-3xl p-6 sm:p-8 border-l-8 border-emerald-500 shadow-lg">
+                  <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center">
+                    <GiStonePath className="mr-3 text-emerald-600 shrink-0" />
                     Our Mission
                   </h3>
-                  <p className="text-gray-700 text-lg leading-relaxed">
+                  <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
                     To deliver seamless, safe, and extraordinary travel experiences by leveraging technology 
-                    while maintaining the personal touch that makes every journey special. We're committed to 
+                    while maintaining the personal touch that makes every journey special. We&apos;re committed to 
                     innovation without compromising on the human connection.
                   </p>
                 </div>
                 
                 {/* Services Highlights */}
-                <div className="mt-12">
-                  <h4 className="text-xl font-bold text-gray-800 mb-6">We Excel In:</h4>
-                  <div className="grid grid-cols-2 gap-4">
+                <div className="mt-8 sm:mt-12">
+                  <h4 className="text-lg sm:text-xl font-bold text-gray-800 mb-4 sm:mb-6">We Excel In:</h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {services.slice(0, 4).map((service, index) => (
                       <div key={index} className="bg-white p-4 rounded-xl shadow-lg border border-emerald-100 hover:shadow-xl transition-shadow">
                         <div className={`inline-flex p-3 rounded-xl ${service.color} mb-3`}>
@@ -383,39 +369,36 @@ export default function AboutUsPage() {
           </div>
 
           {/* Our Promise Section */}
-          <div className="relative mb-24">
-            <div className="absolute inset-0 bg-gradient-to-r from-emerald-600 via-lime-500 to-yellow-400 rounded-4xl transform -skew-y-2"></div>
-            <div className="relative bg-gradient-to-r from-emerald-600 via-lime-500 to-yellow-400 rounded-4xl p-12 md:p-16 text-white transform skew-y-2">
-              <div className="transform -skew-y-2">
-                <div className="text-center max-w-5xl mx-auto">
-                  <GiJourney className="text-8xl mx-auto mb-8 animate-pulse opacity-80" />
-                  <h2 className="text-4xl md:text-5xl font-bold mb-8">Our Promise to You</h2>
-                  <p className="text-xl md:text-2xl mb-12 opacity-95 leading-relaxed max-w-4xl mx-auto">
-                    Be it a family vacation, wedding celebration, or business trip — we ensure your journey 
-                    is smooth, stress-free, and truly memorable. Every mile with us is crafted with care.
-                  </p>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {[
-                      { icon: <FaShieldAlt />, title: 'Safe & Secure', desc: 'Verified partners, 24/7 support, and comprehensive safety measures' },
-                      { icon: <MdTravelExplore />, title: 'Personalized', desc: 'Tailored itineraries matching your preferences and budget' },
-                      { icon: <FaHeart />, title: 'Memorable', desc: 'Creating experiences you will cherish for a lifetime' },
-                    ].map((item, index) => (
-                      <div key={index} className="bg-white/20 backdrop-blur-lg p-8 rounded-3xl border border-white/30">
-                        <div className="text-5xl mb-6 opacity-90">{item.icon}</div>
-                        <h4 className="text-2xl font-bold mb-4">{item.title}</h4>
-                        <p className="opacity-90">{item.desc}</p>
-                      </div>
-                    ))}
-                  </div>
+          <div className="relative mb-16 sm:mb-24">
+            <div className="relative bg-gradient-to-r from-emerald-600 via-lime-500 to-yellow-400 rounded-3xl p-6 sm:p-10 md:p-16 text-white shadow-2xl">
+              <div className="text-center max-w-5xl mx-auto">
+                <GiJourney className="text-6xl sm:text-8xl mx-auto mb-6 sm:mb-8 animate-pulse opacity-85" />
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-8">Our Promise to You</h2>
+                <p className="text-base sm:text-xl md:text-2xl mb-8 sm:mb-12 opacity-95 leading-relaxed max-w-4xl mx-auto">
+                  Be it a family vacation, wedding celebration, or business trip — we ensure your journey 
+                  is smooth, stress-free, and truly memorable. Every mile with us is crafted with care.
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
+                  {[
+                    { icon: <FaShieldAlt />, title: 'Safe & Secure', desc: 'Verified partners, 24/7 support, and comprehensive safety measures' },
+                    { icon: <MdTravelExplore />, title: 'Personalized', desc: 'Tailored itineraries matching your preferences and budget' },
+                    { icon: <FaHeart />, title: 'Memorable', desc: 'Creating experiences you will cherish for a lifetime' },
+                  ].map((item, index) => (
+                    <div key={index} className="bg-white/20 backdrop-blur-lg p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-white/30">
+                      <div className="text-4xl sm:text-5xl mb-4 sm:mb-6 opacity-90 flex justify-center">{item.icon}</div>
+                      <h4 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-4">{item.title}</h4>
+                      <p className="text-sm sm:text-base opacity-95">{item.desc}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
           </div>
 
           {/* Interactive Tabs Section */}
-          <div className="mb-24">
+          <div className="mb-16 sm:mb-24">
             {/* Tab Navigation */}
-            <div className="flex flex-wrap justify-center gap-4 mb-16">
+            <div className="flex flex-wrap justify-center gap-2.5 sm:gap-4 mb-10 sm:mb-16">
               {[
                 { id: 'story', label: 'Our Journey', icon: <GiStonePath /> },
                 { id: 'values', label: 'Our Values', icon: <FaHeart /> },
@@ -424,18 +407,16 @@ export default function AboutUsPage() {
               ].map((tab) => (
                 <button
                   key={tab.id}
+                  type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`group px-10 py-5 rounded-2xl font-bold transition-all duration-500 flex items-center space-x-3 ${
+                  className={`group px-4 py-3 sm:px-8 sm:py-4 rounded-xl sm:rounded-2xl font-bold transition-all duration-300 flex items-center space-x-2 sm:space-x-3 cursor-pointer ${
                     activeTab === tab.id
-                      ? 'bg-gradient-to-r from-emerald-600 to-lime-500 text-white shadow-2xl transform scale-105'
-                      : 'bg-white text-gray-800 shadow-xl hover:shadow-2xl hover:scale-105'
+                      ? 'bg-gradient-to-r from-emerald-600 to-lime-500 text-white shadow-xl scale-105'
+                      : 'bg-white text-gray-800 shadow-md hover:shadow-xl hover:scale-105'
                   }`}
                 >
-                  <span className="text-2xl">{tab.icon}</span>
-                  <span className="text-lg">{tab.label}</span>
-                  <div className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                    activeTab === tab.id ? 'bg-white opacity-100' : 'bg-emerald-500 opacity-0 group-hover:opacity-100'
-                  }`}></div>
+                  <span className="text-lg sm:text-2xl">{tab.icon}</span>
+                  <span className="text-sm sm:text-lg">{tab.label}</span>
                 </button>
               ))}
             </div>
@@ -444,25 +425,24 @@ export default function AboutUsPage() {
             <div className="transition-all duration-500">
               {/* Our Journey Tab */}
               {activeTab === 'story' && (
-                <div className="grid lg:grid-cols-2 gap-16 items-center">
+                <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
                   <div className="relative">
-                    <div className="absolute -inset-6 bg-gradient-to-r from-emerald-400 via-lime-400 to-yellow-400 rounded-3xl blur-2xl opacity-30"></div>
-                    <div className="relative bg-white p-10 rounded-3xl shadow-2xl">
-                      <GiWorld className="text-8xl text-emerald-600 mb-8 opacity-80" />
-                      <h3 className="text-3xl font-bold text-gray-900 mb-6">The Travelya Evolution</h3>
-                      <div className="space-y-6">
-                        <p className="text-gray-700 text-lg leading-relaxed">
+                    <div className="relative bg-white p-6 sm:p-10 rounded-3xl shadow-2xl">
+                      <GiWorld className="text-6xl sm:text-8xl text-emerald-600 mb-6 sm:mb-8 opacity-80" />
+                      <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 sm:mb-6">The Travelya Evolution</h3>
+                      <div className="space-y-4 sm:space-y-6">
+                        <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
                           Born from a simple idea in 2025, Travelya has grown into a trusted name in travel. 
                           What started as a passion project has transformed into a platform connecting travelers 
                           with unforgettable experiences worldwide.
                         </p>
-                        <p className="text-gray-700 text-lg leading-relaxed">
+                        <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
                           Our engineering background gives us a unique advantage in travel logistics, allowing 
                           us to create seamless, efficient, and enjoyable journeys for every customer.
                         </p>
-                        <div className="bg-gradient-to-r from-emerald-50 to-lime-50 p-6 rounded-2xl">
-                          <h4 className="font-bold text-gray-900 mb-4 text-xl">Why Choose Travelya?</h4>
-                          <div className="grid grid-cols-2 gap-4">
+                        <div className="bg-gradient-to-r from-emerald-50 to-lime-50 p-5 sm:p-6 rounded-2xl">
+                          <h4 className="font-bold text-gray-900 mb-4 text-lg sm:text-xl">Why Choose Travelya?</h4>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                             {[
                               'Engineering precision in planning',
                               '24/7 customer support',
@@ -472,8 +452,8 @@ export default function AboutUsPage() {
                               'No hidden costs'
                             ].map((item, index) => (
                               <div key={index} className="flex items-center space-x-3">
-                                <div className="w-2 h-2 bg-gradient-to-r from-emerald-500 to-lime-500 rounded-full"></div>
-                                <span className="text-gray-700">{item}</span>
+                                <div className="w-2 h-2 bg-gradient-to-r from-emerald-500 to-lime-500 rounded-full shrink-0"></div>
+                                <span className="text-gray-700 text-sm sm:text-base">{item}</span>
                               </div>
                             ))}
                           </div>
@@ -483,7 +463,7 @@ export default function AboutUsPage() {
                   </div>
                   
                   <div>
-                    <h3 className="text-3xl font-bold text-gray-900 mb-8">Our Growth Story</h3>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 sm:mb-8">Our Growth Story</h3>
                     <div className="space-y-8">
                       <div className="flex items-start space-x-4">
                         <div className="flex-shrink-0">
@@ -601,7 +581,7 @@ export default function AboutUsPage() {
                         <div className="relative h-64 overflow-hidden">
                           <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent z-10"></div>
                           
-                          {imageError[member.key] ? (
+                          {imageError[member.key] || !member.image ? (
                             <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-emerald-500/20 to-yellow-500/20">
                               <div className="text-center">
                                 <div className="w-24 h-24 mx-auto rounded-full bg-gradient-to-r from-emerald-400 via-lime-400 to-yellow-400 p-2 mb-4">
@@ -732,9 +712,8 @@ export default function AboutUsPage() {
           {/* Final Call to Action - FIXED: Removed random background pattern */}
           <div className="relative">
             <div className="absolute -inset-4 bg-gradient-to-r from-emerald-400 via-lime-400 to-yellow-400 rounded-4xl blur-3xl opacity-30"></div>
-            <div className="relative bg-gradient-to-br from-emerald-600 via-lime-500 to-yellow-400 rounded-3xl p-12 md:p-16 border-2 border-white/30 shadow-2xl overflow-hidden">
-              {/* Simple fixed pattern */}
-              <div className="absolute inset-0 opacity-10">
+            <div className="relative bg-gradient-to-br from-emerald-600 via-lime-500 to-yellow-400 rounded-3xl p-6 sm:p-10 md:p-16 border-2 border-white/30 shadow-2xl overflow-hidden">
+              <div className="absolute inset-0 opacity-10 pointer-events-none">
                 <div className="absolute top-10 left-10 text-4xl">✈️</div>
                 <div className="absolute bottom-10 right-10 text-4xl">🌍</div>
                 <div className="absolute top-1/2 left-1/4 text-4xl">🏝️</div>
@@ -742,33 +721,39 @@ export default function AboutUsPage() {
               </div>
               
               <div className="relative text-center max-w-4xl mx-auto">
-                <GiJourney className="text-8xl text-white/50 mx-auto mb-8" />
-                <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+                <GiJourney className="text-6xl sm:text-8xl text-white/50 mx-auto mb-6 sm:mb-8" />
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6">
                   Ready for Your Next Adventure?
                 </h2>
-                <p className="text-xl text-white/90 mb-10 max-w-2xl mx-auto">
+                <p className="text-base sm:text-xl text-white/95 mb-8 sm:mb-10 max-w-2xl mx-auto">
                   Join thousands of happy travelers who have experienced the Travelya difference. 
-                  Let's create your perfect journey together!
+                  Let&apos;s create your perfect journey together!
                 </p>
-                <div className="flex flex-col sm:flex-row gap-6 justify-center">
-                  <button className="group px-10 py-5 bg-white text-emerald-700 font-bold rounded-2xl hover:bg-emerald-50 transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl flex items-center justify-center space-x-3">
+                <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center">
+                  <Link
+                    href="/destinations"
+                    className="group px-6 py-4 sm:px-10 sm:py-5 bg-white text-emerald-700 font-bold rounded-2xl hover:bg-emerald-50 transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl flex items-center justify-center space-x-3"
+                  >
                     <FaCompass className="text-xl" />
                     <span>Start Planning Your Trip</span>
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-                  </button>
-                  <button className="group px-10 py-5 bg-emerald-800/30 backdrop-blur-sm text-white font-bold rounded-2xl border-2 border-white/30 hover:bg-emerald-800/50 transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl flex items-center justify-center space-x-3">
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="group px-6 py-4 sm:px-10 sm:py-5 bg-emerald-800/30 backdrop-blur-sm text-white font-bold rounded-2xl border-2 border-white/30 hover:bg-emerald-800/50 transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl flex items-center justify-center space-x-3"
+                  >
                     <FaUsers className="text-xl" />
                     <span>Contact Our Team</span>
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity">✉️</span>
-                  </button>
+                  </Link>
                 </div>
                 
                 {/* Trust Badges */}
-                <div className="mt-12 pt-12 border-t border-white/30">
-                  <p className="text-white/80 mb-6">Trusted By Travelers Worldwide</p>
-                  <div className="flex flex-wrap justify-center gap-8">
+                <div className="mt-10 sm:mt-12 pt-8 sm:pt-12 border-t border-white/30">
+                  <p className="text-white/90 mb-4 sm:mb-6 text-sm sm:text-base">Trusted By Travelers Worldwide</p>
+                  <div className="flex flex-wrap justify-center gap-3 sm:gap-6">
                     {['🏆 Best Service 2025', '⭐ 4.9/5 Rating', '✅ Verified Partner', '🛡️ Secure Booking'].map((badge, idx) => (
-                      <div key={idx} className="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full text-white">
+                      <div key={idx} className="bg-white/15 backdrop-blur-sm px-4 py-2 sm:px-6 sm:py-3 rounded-full text-white text-xs sm:text-base font-medium">
                         {badge}
                       </div>
                     ))}
