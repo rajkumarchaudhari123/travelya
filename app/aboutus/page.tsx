@@ -27,9 +27,7 @@ export default function AboutUsPage() {
   const [activeTab, setActiveTab] = useState('story');
   const [imageError, setImageError] = useState({
     neeraj: false,
-    priya: false,
-    rohan: false,
-    anjali: false
+    priya: false
   });
 
   // Handle image errors
@@ -56,24 +54,6 @@ export default function AboutUsPage() {
       expertise: ['Luxury Travel', 'Destination Planning', 'VIP Services'],
       experience: '2+ Years',
       key: 'priya' as const
-    },
-    { 
-      name: 'Rajnish', 
-      role: 'Operations Head', 
-      image: '/rajnish.jpg', 
-      desc: 'Expert in logistics, customer experience and operational excellence',
-      expertise: ['Logistics', 'Operations', 'Quality Control'],
-      experience: '2+ Years',
-      key: 'rohan' as const
-    },
-    {
-      name: 'Adesh',
-      role: 'Customer Relations',
-      image: '',
-      desc: 'Dedicated to creating unforgettable experiences for every traveler',
-      expertise: ['Customer Service', 'Relationship Management', 'Personalization'],
-      experience: '1+ Years',
-      key: 'anjali' as const,
     },
   ];
 
@@ -571,7 +551,7 @@ export default function AboutUsPage() {
                     </p>
                   </div>
                   
-                  <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                  <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                     {teamMembers.map((member, index) => (
                       <div 
                         key={member.key}
