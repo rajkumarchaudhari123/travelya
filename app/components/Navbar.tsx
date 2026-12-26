@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { FiMenu, FiX, FiChevronDown, FiPhone } from 'react-icons/fi';
-import { MdFlight, MdHotel, MdDirectionsCar, MdPalette } from 'react-icons/md';
+import { MdHotel, MdDirectionsCar, MdPalette } from 'react-icons/md';
 import { GiWorld, GiMountainCave, GiModernCity, GiPalmTree } from 'react-icons/gi';
 import { TbBuildingCastle } from 'react-icons/tb';
 
@@ -35,7 +35,7 @@ export default function Navbar() {
       name: 'Destinations',
       href: '/destinations',
       dropdown: [
-        { name: 'All Destinations', href: '/destinations?category=all', icon: <MdFlight />, color: 'text-yellow-600' },
+        { name: 'All Destinations', href: '/destinations?category=all', icon: <MdDirectionsCar />, color: 'text-yellow-600' },
         { name: 'Beach Holidays', href: '/destinations?category=beach', icon: <GiPalmTree />, color: 'text-blue-500' },
         { name: 'Mountain Getaways', href: '/destinations?category=mountain', icon: <GiMountainCave />, color: 'text-emerald-600' },
         { name: 'Cultural Heritage', href: '/destinations?category=cultural', icon: <TbBuildingCastle />, color: 'text-purple-600' },
@@ -46,7 +46,7 @@ export default function Navbar() {
       name: 'Services',
       href: '/services',
       dropdown: [
-        { name: 'Flight Booking', href: '/services?service=flight', icon: <MdFlight />, color: 'text-sky-600' },
+        { name: 'Flight Booking', href: '/services?service=flight', icon: <MdDirectionsCar />, color: 'text-sky-600' },
         { name: 'Hotel Reservation', href: '/services?service=hotel', icon: <MdHotel />, color: 'text-amber-600' },
         { name: 'Car Rental', href: '/services?service=car', icon: <MdDirectionsCar />, color: 'text-lime-600' },
         { name: 'Tour Packages', href: '/services?service=tour', icon: <GiWorld />, color: 'text-green-600' },
@@ -92,7 +92,7 @@ export default function Navbar() {
                     </div>
                   ) : (
                     <div className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">
-                      <MdFlight className="text-2xl sm:text-3xl text-emerald-600 transform -rotate-45 group-hover:rotate-0 transition-transform duration-500" />
+                      <MdDirectionsCar className="text-2xl sm:text-3xl text-emerald-600 transition-transform duration-500 group-hover:scale-110" />
                     </div>
                   )}
                 </div>
@@ -199,11 +199,11 @@ export default function Navbar() {
                 <div className="absolute -inset-2 bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 rounded-full blur-lg opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300" />
                 <div className="relative bg-gradient-to-r from-yellow-500 via-amber-500 to-orange-500 text-white font-bold px-6 py-2.5 rounded-2xl transform transition-all duration-300 group-hover:scale-105 group-hover:shadow-2xl border-2 border-white/30">
                   <span className="flex items-center space-x-2.5 drop-shadow-sm">
-                    <MdFlight className="-rotate-45 group-hover:rotate-0 transition-transform duration-300" />
+                    <MdDirectionsCar className="transition-transform duration-300 group-hover:scale-110" />
                     <span className="tracking-wider">BOOK NOW</span>
                   </span>
                   <div className="absolute -top-2 -right-2 text-xs bg-white text-amber-600 px-1.5 py-0.5 rounded-full font-bold shadow">
-                    ✈️
+                    🚗
                   </div>
                 </div>
               </a>
@@ -219,7 +219,7 @@ export default function Navbar() {
               >
                 <div className="relative bg-gradient-to-r from-yellow-500 via-amber-500 to-orange-500 text-white font-bold px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border-2 border-white/30 shadow-lg hover:scale-105 transition-transform">
                   <span className="flex items-center space-x-1 sm:space-x-1.5 text-xs sm:text-sm">
-                    <MdFlight className="-rotate-45" />
+                    <MdDirectionsCar />
                     <span className="tracking-wide">BOOK</span>
                   </span>
                 </div>
@@ -313,7 +313,7 @@ export default function Navbar() {
                   rel="noopener noreferrer"
                   className="flex items-center justify-center space-x-2 bg-gradient-to-r from-yellow-500 via-amber-500 to-orange-500 text-white py-3 px-4 rounded-xl font-bold shadow-lg border border-white/30 hover:opacity-95 transition-all"
                 >
-                  <MdFlight className="-rotate-45" />
+                  <MdDirectionsCar />
                   <span>BOOK NOW</span>
                 </a>
               </div>

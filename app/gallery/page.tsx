@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { FaTimes, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
 const images = [
@@ -50,12 +51,14 @@ export default function GalleryPage() {
               key={item.src}
               type="button"
               onClick={() => setSelectedIndex(index)}
-              className="group relative overflow-hidden rounded-3xl shadow-xl bg-white cursor-pointer text-left focus:outline-none focus:ring-4 focus:ring-emerald-400"
+              className="group relative h-72 overflow-hidden rounded-3xl shadow-xl bg-white cursor-pointer text-left focus:outline-none focus:ring-4 focus:ring-emerald-400"
             >
-              <img
+              <Image
                 src={item.src}
                 alt={item.title}
-                className="w-full h-72 object-cover transform group-hover:scale-110 transition duration-700"
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
+                className="object-cover transform group-hover:scale-110 transition duration-700"
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-80 group-hover:opacity-100 transition duration-500" />
@@ -101,10 +104,13 @@ export default function GalleryPage() {
             className="max-w-4xl w-full flex flex-col items-center px-2 sm:px-12"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
+            <Image
               src={images[selectedIndex].src}
               alt={images[selectedIndex].title}
-              className="max-h-[72vh] sm:max-h-[78vh] w-auto rounded-2xl shadow-2xl object-contain"
+              width={1600}
+              height={900}
+              sizes="90vw"
+              className="max-h-[72vh] sm:max-h-[78vh] w-auto h-auto rounded-2xl shadow-2xl object-contain"
             />
             <div className="text-center text-white mt-4">
               <h3 className="text-lg sm:text-xl font-bold">{images[selectedIndex].title}</h3>

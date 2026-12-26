@@ -4,9 +4,8 @@ import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import {
-  FaPlane,
-  FaHotel,
   FaCar,
+  FaHotel,
   FaMapMarkerAlt,
   FaShieldAlt,
   FaPassport,
@@ -18,7 +17,7 @@ import {
   FaStar,
 } from 'react-icons/fa';
 import { MdFamilyRestroom, MdCardTravel } from 'react-icons/md';
-import { GiWorld, GiCommercialAirplane, GiPriceTag } from 'react-icons/gi';
+import { GiWorld, GiPriceTag } from 'react-icons/gi';
 
 function ServicesContent() {
   const searchParams = useSearchParams();
@@ -33,7 +32,7 @@ function ServicesContent() {
     {
       id: 'flight',
       title: 'Flight Booking',
-      icon: <FaPlane className="text-4xl" />,
+      icon: <FaCar className="text-4xl" />,
       description: 'Best deals on domestic and international flights',
       features: [
         'Compare 500+ airlines',
@@ -129,7 +128,7 @@ function ServicesContent() {
       description: 'Special packages for families with kids',
     },
     {
-      icon: <GiCommercialAirplane className="text-3xl" />,
+      icon: <FaCar className="text-3xl" />,
       title: 'Business Travel',
       description: 'Corporate travel management solutions',
     },
@@ -205,7 +204,7 @@ function ServicesContent() {
           </div>
         </div>
 
-        <div className="absolute top-10 left-10 text-4xl opacity-20 animate-float pointer-events-none">✈️</div>
+        <div className="absolute top-10 left-10 text-4xl opacity-20 animate-float pointer-events-none">🚗</div>
         <div className="absolute top-20 right-20 text-3xl opacity-20 animate-float animation-delay-300 pointer-events-none">🏨</div>
         <div className="absolute bottom-20 left-1/4 text-4xl opacity-20 animate-float animation-delay-700 pointer-events-none">🚗</div>
       </section>

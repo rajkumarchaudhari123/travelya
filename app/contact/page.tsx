@@ -13,8 +13,8 @@ import {
   FaHeadset,
   FaCheckCircle,
 } from 'react-icons/fa';
-import { MdEmail, MdSupportAgent, MdTravelExplore } from 'react-icons/md';
-import { GiWorld, GiCommercialAirplane, GiIndianPalace } from 'react-icons/gi';
+import { MdEmail, MdSupportAgent, MdTravelExplore, MdDirectionsCar } from 'react-icons/md';
+import { GiWorld, GiIndianPalace } from 'react-icons/gi';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -61,12 +61,12 @@ export default function ContactPage() {
 
   // Popular Indian packages
   const indiaPackages = [
-    { name: 'Golden Triangle Tour', duration: '6D/5N', price: '$699', cities: ['Delhi', 'Agra', 'Jaipur'], bestFor: 'First-time visitors' },
-    { name: 'Kerala Backwaters', duration: '7D/6N', price: '$899', cities: ['Kochi', 'Alleppey', 'Munnar'], bestFor: 'Nature lovers' },
-    { name: 'Rajasthan Royalty', duration: '8D/7N', price: '$1099', cities: ['Udaipur', 'Jodhpur', 'Jaisalmer'], bestFor: 'Cultural experience' },
-    { name: 'Goa Beach Vacation', duration: '5D/4N', price: '$549', cities: ['North Goa', 'South Goa'], bestFor: 'Beach relaxation' },
-    { name: 'Himalayan Adventure', duration: '9D/8N', price: '$1299', cities: ['Shimla', 'Manali', 'Leh'], bestFor: 'Adventure seekers' },
-    { name: 'South India Temple Tour', duration: '10D/9N', price: '$1199', cities: ['Chennai', 'Madurai', 'Mysore'], bestFor: 'Spiritual journey' },
+    { name: 'Golden Triangle Tour', duration: '6D/5N', price: '₹57,999', cities: ['Delhi', 'Agra', 'Jaipur'], bestFor: 'First-time visitors' },
+    { name: 'Kerala Backwaters', duration: '7D/6N', price: '₹74,999', cities: ['Kochi', 'Alleppey', 'Munnar'], bestFor: 'Nature lovers' },
+    { name: 'Rajasthan Royalty', duration: '8D/7N', price: '₹91,999', cities: ['Udaipur', 'Jodhpur', 'Jaisalmer'], bestFor: 'Cultural experience' },
+    { name: 'Goa Beach Vacation', duration: '5D/4N', price: '₹45,999', cities: ['North Goa', 'South Goa'], bestFor: 'Beach relaxation' },
+    { name: 'Himalayan Adventure', duration: '9D/8N', price: '₹1,07,999', cities: ['Shimla', 'Manali', 'Leh'], bestFor: 'Adventure seekers' },
+    { name: 'South India Temple Tour', duration: '10D/9N', price: '₹99,999', cities: ['Chennai', 'Madurai', 'Mysore'], bestFor: 'Spiritual journey' },
   ];
 
   // Contact methods
@@ -109,16 +109,6 @@ export default function ContactPage() {
     }
   ];
 
-  // Global offices
-  const globalOffices = [
-    { city: 'Delhi, India', flag: '🇮🇳', phone: '+91 836 827 3091', email: 'india@travelya.com' },
-    { city: 'Dubai, UAE', flag: '🇦🇪', phone: '+971 4 123 4567', email: 'dubai@travelya.com' },
-    { city: 'Singapore', flag: '🇸🇬', phone: '+65 6123 4567', email: 'singapore@travelya.com' },
-    { city: 'London, UK', flag: '🇬🇧', phone: '+44 20 7123 4567', email: 'london@travelya.com' },
-    { city: 'New York, USA', flag: '🇺🇸', phone: '+1 212 123 4567', email: 'ny@travelya.com' },
-    { city: 'Sydney, Australia', flag: '🇦🇺', phone: '+61 2 1234 5678', email: 'sydney@travelya.com' },
-  ];
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-20">
       {/* Hero Section */}
@@ -135,7 +125,7 @@ export default function ContactPage() {
             
             {/* Emergency Contact Card */}
             <div className="inline-flex items-center space-x-3 sm:space-x-4 bg-white/20 backdrop-blur-sm rounded-2xl px-5 py-3 sm:px-8 sm:py-4 mb-6 sm:mb-8">
-              <GiCommercialAirplane className="text-2xl sm:text-3xl text-white animate-pulse shrink-0" />
+              <MdDirectionsCar className="text-2xl sm:text-3xl text-white animate-pulse shrink-0" />
               <div className="text-left">
                 <p className="text-white/85 text-xs sm:text-sm">24/7 Emergency Support</p>
                 <a href={callUrl} className="text-lg sm:text-2xl font-bold text-white hover:text-yellow-200 transition-colors">
@@ -167,7 +157,7 @@ export default function ContactPage() {
         </div>
         
         {/* Floating Elements */}
-        <div className="absolute top-10 left-10 text-4xl opacity-20 animate-float">✈️</div>
+        <div className="absolute top-10 left-10 text-4xl opacity-20 animate-float">🚗</div>
         <div className="absolute top-20 right-20 text-3xl opacity-20 animate-float animation-delay-300">🇮🇳</div>
         <div className="absolute bottom-20 left-1/4 text-4xl opacity-20 animate-float animation-delay-700">🏔️</div>
       </section>
@@ -215,40 +205,26 @@ export default function ContactPage() {
             ))}
           </div>
 
-          {/* Global Presence */}
           <div className="bg-gradient-to-r from-emerald-50 via-lime-50 to-yellow-50 rounded-3xl p-8 mb-16 border-2 border-emerald-100">
-            <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center justify-between mb-6">
               <div>
                 <h3 className="text-2xl font-bold text-gray-800 mb-2">Global Presence</h3>
-                <p className="text-gray-600">Connect with our offices worldwide</p>
+                <p className="text-gray-600">Our office in India</p>
               </div>
               <GiWorld className="text-4xl text-emerald-600" />
             </div>
-            
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {globalOffices.map((office, index) => (
-                <div 
-                  key={index}
-                  className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300"
-                >
-                  <div className="flex items-start space-x-4">
-                    <span className="text-3xl">{office.flag}</span>
-                    <div>
-                      <h4 className="font-bold text-gray-800 mb-2">{office.city}</h4>
-                      <div className="space-y-2">
-                        <div className="flex items-center space-x-2 text-sm text-gray-600">
-                          <FaPhone className="text-emerald-600" />
-                          <span>{office.phone}</span>
-                        </div>
-                        <div className="flex items-center space-x-2 text-sm text-gray-600">
-                          <FaEnvelope className="text-emerald-600" />
-                          <span>{office.email}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+            <div className="bg-white rounded-2xl p-6 shadow-lg max-w-md">
+              <div className="flex items-start space-x-4">
+                <span className="text-3xl">🇮🇳</span>
+                <div>
+                  <h4 className="font-bold text-gray-800 mb-2">Noida, India</h4>
+                  <p className="text-sm text-gray-600">Sector 82, Pocket 12</p>
+                  <a href="tel:+918368273091" className="mt-2 inline-flex items-center gap-2 text-sm text-emerald-700 hover:text-emerald-800">
+                    <FaPhone />
+                    +91 836 827 3091
+                  </a>
                 </div>
-              ))}
+              </div>
             </div>
           </div>
 
@@ -407,7 +383,7 @@ export default function ContactPage() {
                   
                   <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-6">
                     <div className="text-center bg-white/10 rounded-xl p-2 sm:p-3">
-                      <div className="text-xl sm:text-3xl font-bold">$699</div>
+                      <div className="text-xl sm:text-3xl font-bold">₹57,999</div>
                       <div className="text-[11px] sm:text-sm opacity-90">Starting Price</div>
                     </div>
                     <div className="text-center bg-white/10 rounded-xl p-2 sm:p-3">
@@ -567,7 +543,7 @@ export default function ContactPage() {
             {/* Quick Contact Card */}
             <div className="bg-gradient-to-br from-emerald-600 via-lime-500 to-yellow-400 rounded-3xl p-6 sm:p-8 text-white">
               <div className="text-center mb-8">
-                <GiCommercialAirplane className="text-5xl sm:text-6xl mx-auto mb-4 sm:mb-6 animate-pulse" />
+                <MdDirectionsCar className="text-5xl sm:text-6xl mx-auto mb-4 sm:mb-6 animate-pulse" />
                 <h3 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">Ready to Explore India?</h3>
                 <p className="opacity-95 text-sm sm:text-base">Get expert guidance for your Indian adventure</p>
               </div>

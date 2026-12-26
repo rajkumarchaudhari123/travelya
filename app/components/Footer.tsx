@@ -28,9 +28,8 @@ import {
   FaTimes,
 } from 'react-icons/fa';
 import {
-  MdFlight,
-  MdHotel,
   MdDirectionsCar,
+  MdHotel,
   MdTravelExplore,
   MdTempleHindu,
 } from 'react-icons/md';
@@ -77,7 +76,7 @@ export default function Footer() {
 
   const marqueeItems = [
     { text: '🌍 EXPLORE 100+ INDIAN DESTINATIONS', icon: <MdTravelExplore />, color: 'from-emerald-400 to-blue-400' },
-    { text: '✈️ DOMESTIC FLIGHTS WITH BEST PRICES', icon: <MdFlight />, color: 'from-blue-400 to-cyan-400' },
+    { text: '🚗 DOMESTIC FLIGHTS WITH BEST PRICES', icon: <MdDirectionsCar />, color: 'from-blue-400 to-cyan-400' },
     { text: '🏨 5000+ LUXURY & BUDGET HOTELS', icon: <MdHotel />, color: 'from-amber-400 to-orange-400' },
     { text: '🚗 PREMIUM CAR RENTAL SERVICES', icon: <MdDirectionsCar />, color: 'from-lime-400 to-green-400' },
     { text: '⭐ 10,000+ HAPPY CUSTOMERS', icon: <FaStar />, color: 'from-yellow-400 to-amber-400' },
@@ -206,7 +205,7 @@ export default function Footer() {
                             onError={() => setLogoError(true)}
                           />
                         ) : (
-                          <MdFlight className="text-3xl text-emerald-600 -rotate-45" />
+                          <MdDirectionsCar className="text-3xl text-emerald-600" />
                         )}
                       </div>
                     </div>

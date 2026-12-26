@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
-  FaPlane,
-  FaHotel,
   FaCar,
+  FaHotel,
   FaMapMarkerAlt,
   FaStar,
   FaCheckCircle,
@@ -199,7 +199,7 @@ export default function TravelAgencyPage() {
 
   const services = [
     {
-      icon: <FaPlane />,
+      icon: <FaCar />,
       title: 'Flight Booking',
       desc: 'Best deals on domestic flights with 24/7 support',
       features: ['Domestic Flights', 'Lowest Price Guarantee', '24/7 Support'],
@@ -357,7 +357,7 @@ export default function TravelAgencyPage() {
                     rel="noopener noreferrer"
                     className="group inline-flex items-center justify-center px-6 py-3 md:px-8 md:py-4 bg-gradient-to-r from-yellow-500 to-amber-600 text-white font-bold rounded-full hover:from-yellow-600 hover:to-amber-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
                   >
-                    <FaPlane className="mr-2 transform -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
+                    <FaCar className="mr-2 transition-transform duration-300 group-hover:scale-110" />
                     Book Your Indian Tour
                   </a>
                   <Link
@@ -452,10 +452,12 @@ export default function TravelAgencyPage() {
                 className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 flex flex-col"
               >
                 <div className="relative h-56 overflow-hidden">
-                  <img
+                  <Image
                     src={dest.image}
                     alt={dest.name}
-                    className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transform group-hover:scale-110 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <span className="absolute top-3 left-3 bg-white/90 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full inline-flex items-center gap-1.5">
@@ -563,10 +565,12 @@ export default function TravelAgencyPage() {
                 href="/gallery"
                 className="group relative h-40 sm:h-52 md:h-64 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all"
               >
-                <img
+                <Image
                   src={item.img}
                   alt={item.title}
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                  fill
+                  sizes="(max-width: 768px) 50vw, 33vw"
+                  className="object-cover transform group-hover:scale-110 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
                 <div className="absolute bottom-3 left-4 right-4 text-white">

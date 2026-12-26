@@ -1,6 +1,7 @@
 'use client';
 
 import React, { Suspense, useState } from 'react';
+import Image from 'next/image';
 import { useSearchParams, useRouter } from 'next/navigation';
 import {
   FaMapMarkerAlt,
@@ -42,7 +43,7 @@ const DESTINATIONS: Destination[] = [
     rating: 4.8,
     duration: '5-7 Days',
     bestFor: 'Couples, Beach Lovers',
-    price: '$699',
+    price: '₹57,999',
     image: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80',
     highlights: ['Sunset Cruises', 'Water Sports', 'Portuguese Heritage', 'Seafood'],
   },
@@ -54,7 +55,7 @@ const DESTINATIONS: Destination[] = [
     rating: 4.9,
     duration: '7-10 Days',
     bestFor: 'Adventure, Photography',
-    price: '$2,499',
+    price: '₹2,07,999',
     image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=80',
     highlights: ['Skiing', 'Mountain Trains', 'Lake Views', 'Chocolate Tours'],
   },
@@ -66,7 +67,7 @@ const DESTINATIONS: Destination[] = [
     rating: 4.7,
     duration: '6-8 Days',
     bestFor: 'Honeymoon, Wellness',
-    price: '$899',
+    price: '₹74,999',
     image: 'https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?auto=format&fit=crop&w=900&q=80',
     highlights: ['Rice Terraces', 'Temples', 'Beach Clubs', 'Spa Retreats'],
   },
@@ -78,7 +79,7 @@ const DESTINATIONS: Destination[] = [
     rating: 4.6,
     duration: '5-7 Days',
     bestFor: 'Foodies, Tech Lovers',
-    price: '$1,899',
+    price: '₹1,57,999',
     image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80',
     highlights: ['Cherry Blossoms', 'Sushi Making', 'Anime Culture', 'Shopping'],
   },
@@ -90,7 +91,7 @@ const DESTINATIONS: Destination[] = [
     rating: 4.8,
     duration: '4-6 Days',
     bestFor: 'Couples, Art Lovers',
-    price: '$1,499',
+    price: '₹1,24,999',
     image: 'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80',
     highlights: ['Eiffel Tower', 'Louvre Museum', 'River Seine', 'French Cuisine'],
   },
@@ -102,7 +103,7 @@ const DESTINATIONS: Destination[] = [
     rating: 4.9,
     duration: '7-10 Days',
     bestFor: 'Luxury, Honeymoon',
-    price: '$2,999',
+    price: '₹2,48,999',
     image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80',
     highlights: ['Overwater Villas', 'Snorkeling', 'Spa', 'Private Beaches'],
   },
@@ -114,7 +115,7 @@ const DESTINATIONS: Destination[] = [
     rating: 4.5,
     duration: '10-14 Days',
     bestFor: 'Adventure, Trekking',
-    price: '$1,299',
+    price: '₹1,07,999',
     image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=80',
     highlights: ['Everest View', 'Mountain Villages', 'Buddhist Monasteries', 'Trekking'],
   },
@@ -126,7 +127,7 @@ const DESTINATIONS: Destination[] = [
     rating: 4.7,
     duration: '5-7 Days',
     bestFor: 'Luxury, Shopping',
-    price: '$1,799',
+    price: '₹1,49,999',
     image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80',
     highlights: ['Burj Khalifa', 'Desert Safari', 'Shopping Malls', 'Luxury Dining'],
   },
@@ -138,7 +139,7 @@ const DESTINATIONS: Destination[] = [
     rating: 4.6,
     duration: '6-8 Days',
     bestFor: 'Family, Nature',
-    price: '$799',
+    price: '₹66,999',
     image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=80',
     highlights: ['Houseboat Stay', 'Ayurveda', 'Elephant Safari', 'Tea Gardens'],
   },
@@ -150,7 +151,7 @@ const DESTINATIONS: Destination[] = [
     rating: 4.4,
     duration: '7-9 Days',
     bestFor: 'History, Culture',
-    price: '$1,199',
+    price: '₹99,999',
     image: 'https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=900&q=80',
     highlights: ['Pyramids', 'Nile Cruise', 'Museums', 'Ancient Temples'],
   },
@@ -209,7 +210,7 @@ function DestinationsContent() {
         </div>
 
         <div className="absolute top-10 left-10 text-4xl opacity-20 animate-float pointer-events-none">🗺️</div>
-        <div className="absolute top-20 right-20 text-3xl opacity-20 animate-float animation-delay-300 pointer-events-none">✈️</div>
+        <div className="absolute top-20 right-20 text-3xl opacity-20 animate-float animation-delay-300 pointer-events-none">🚗</div>
         <div className="absolute bottom-20 left-1/4 text-4xl opacity-20 animate-float animation-delay-700 pointer-events-none">🌍</div>
       </section>
 
@@ -320,10 +321,12 @@ function DestinationsContent() {
                   >
                     {/* Destination Image */}
                     <div className="relative h-64 overflow-hidden">
-                      <img
+                      <Image
                         src={destination.image}
                         alt={destination.name}
-                        className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transform group-hover:scale-110 transition-transform duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
@@ -456,10 +459,12 @@ function DestinationsContent() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative h-64">
-              <img
+              <Image
                 src={selectedDestination.image}
                 alt={selectedDestination.name}
-                className="w-full h-full object-cover"
+                fill
+                sizes="(max-width: 768px) 100vw, 672px"
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
               <button

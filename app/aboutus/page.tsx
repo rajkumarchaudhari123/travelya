@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   FaUserTie,
   FaLightbulb,
@@ -19,21 +20,16 @@ import {
   FaCompass,
   FaMountain,
 } from 'react-icons/fa';
-import { MdTravelExplore, MdOutlineFamilyRestroom, MdCelebration, MdGroups } from 'react-icons/md';
-import { GiWorld, GiMedal, GiJourney, GiStonePath, GiCommercialAirplane } from 'react-icons/gi';
+import { MdTravelExplore, MdOutlineFamilyRestroom, MdCelebration, MdGroups, MdDirectionsCar } from 'react-icons/md';
+import { GiWorld, GiMedal, GiJourney, GiStonePath } from 'react-icons/gi';
 import { TbBeach, TbBuildingCastle } from 'react-icons/tb';
 
 export default function AboutUsPage() {
   const [activeTab, setActiveTab] = useState('story');
-  const [imageError, setImageError] = useState({
+  const [imageError] = useState({
     neeraj: false,
     priya: false
   });
-
-  // Handle image errors
-  const handleImageError = (imageName: keyof typeof imageError) => {
-    setImageError(prev => ({ ...prev, [imageName]: true }));
-  };
 
   // Team members data
   const teamMembers = [
@@ -49,7 +45,7 @@ export default function AboutUsPage() {
     { 
       name: 'Rajkumar', 
       role: 'Travel Director', 
-      image: 'https://res.cloudinary.com/dpfdj5xc0/image/upload/v1758807935/Chat/ChatFiles/icw5snk1w7rpe1iyoyd5.jpg', 
+      image: 'https://res.cloudinary.com/dpfdj5xc0/image/upload/v1758807935/Chat/ChatFiles/icw5snk1w7rpe1iyoyd5.jpg',
       desc: '15+ years expertise in luxury travel planning and destination management',
       expertise: ['Luxury Travel', 'Destination Planning', 'VIP Services'],
       experience: '2+ Years',
@@ -146,7 +142,7 @@ export default function AboutUsPage() {
     { icon: <TbBeach />, name: 'Beach Holidays', desc: 'Tropical paradises and serene coastal escapes', color: 'bg-blue-100 text-blue-600' },
     { icon: <FaMountain />, name: 'Mountain Treks', desc: 'Adventure in the world\'s most stunning peaks', color: 'bg-amber-100 text-amber-600' },
     { icon: <TbBuildingCastle />, name: 'Cultural Tours', desc: 'Immerse in rich heritage and traditions', color: 'bg-purple-100 text-purple-600' },
-    { icon: <GiCommercialAirplane />, name: 'Business Travel', desc: 'Efficient and comfortable corporate journeys', color: 'bg-cyan-100 text-cyan-600' },
+    { icon: <MdDirectionsCar />, name: 'Business Travel', desc: 'Efficient and comfortable corporate journeys', color: 'bg-cyan-100 text-cyan-600' },
   ];
 
   return (
@@ -182,7 +178,7 @@ export default function AboutUsPage() {
               {[
                 { label: 'Happy Travelers', value: '5,000+', icon: '😊' },
                 { label: 'Destinations', value: '100+', icon: '🌍' },
-                { label: 'Expert Guides', value: '50+', icon: '👨‍✈️' },
+                { label: 'Expert Guides', value: '50+', icon: '🚗' },
                 { label: 'Trip Rating', value: '4.9/5', icon: '⭐' },
               ].map((stat, index) => (
                 <div key={index} className="bg-white/15 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-white/30">
@@ -196,7 +192,7 @@ export default function AboutUsPage() {
         </div>
         
         {/* Animated Travel Icons - FIXED: Removed random positions */}
-        <div className="absolute top-10 left-10 text-5xl opacity-20 animate-float">✈️</div>
+        <div className="absolute top-10 left-10 text-5xl opacity-20 animate-float">🚗</div>
         <div className="absolute top-20 right-20 text-4xl opacity-20 animate-float animation-delay-300">🏝️</div>
         <div className="absolute bottom-20 left-1/4 text-5xl opacity-20 animate-float animation-delay-700">🗺️</div>
         <div className="absolute top-1/3 right-1/4 text-4xl opacity-20 animate-float animation-delay-500">🏔️</div>
@@ -227,12 +223,12 @@ export default function AboutUsPage() {
                       </div>
                     </div>
                   ) : (
-                    <img 
+                    <Image
                       src="https://res.cloudinary.com/dpfdj5xc0/image/upload/v1757316584/Chat/ChatFiles/jg2ayriwp85dnaqedmrr.jpg"
                       alt="Neeraj Yadav - Founder & CEO"
-                      className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-                      onError={() => handleImageError('neeraj')}
-                      loading="lazy"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover transform group-hover:scale-110 transition-transform duration-700"
                     />
                   )}
                   
@@ -573,12 +569,12 @@ export default function AboutUsPage() {
                               </div>
                             </div>
                           ) : (
-                            <img 
+                            <Image
                               src={member.image}
                               alt={member.name}
-                              className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-                              onError={() => handleImageError(member.key)}
-                              loading="lazy"
+                              fill
+                              sizes="(max-width: 768px) 100vw, 384px"
+                              className="object-cover transform group-hover:scale-110 transition-transform duration-700"
                             />
                           )}
                           
@@ -694,7 +690,7 @@ export default function AboutUsPage() {
             <div className="absolute -inset-4 bg-gradient-to-r from-emerald-400 via-lime-400 to-yellow-400 rounded-4xl blur-3xl opacity-30"></div>
             <div className="relative bg-gradient-to-br from-emerald-600 via-lime-500 to-yellow-400 rounded-3xl p-6 sm:p-10 md:p-16 border-2 border-white/30 shadow-2xl overflow-hidden">
               <div className="absolute inset-0 opacity-10 pointer-events-none">
-                <div className="absolute top-10 left-10 text-4xl">✈️</div>
+                <div className="absolute top-10 left-10 text-4xl">🚗</div>
                 <div className="absolute bottom-10 right-10 text-4xl">🌍</div>
                 <div className="absolute top-1/2 left-1/4 text-4xl">🏝️</div>
                 <div className="absolute top-1/3 right-1/3 text-4xl">🗺️</div>
